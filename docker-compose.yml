@@ -9,7 +9,7 @@ services:
       POSTGRES_PASSWORD: password
       POSTGRES_DB: motorq_db
     ports:
-      - "5432:5432"
+      - "5430:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     networks:
@@ -26,7 +26,7 @@ services:
     container_name: motorq_redis
     restart: unless-stopped
     ports:
-      - "6379:6379"
+      - "6370:6379"
     volumes:
       - redis_data:/data
     networks:
@@ -45,7 +45,7 @@ services:
     container_name: motorq_backend
     restart: unless-stopped
     ports:
-      - "8001:8001"
+      - "8008:8008"
     volumes:
       - ./backend/src:/app/src
       - ./backend/prisma:/app/prisma
@@ -58,7 +58,7 @@ services:
     environment:
       DATABASE_URL: "postgresql://postgres:password@postgres:5432/motorq_db?schema=public"
       REDIS_URL: "redis://redis:6379"
-      PORT: 8001
+      PORT: 8008
       NODE_ENV: development
       API_BASE_PATH: ""
       ENABLE_DOCS: "true"
@@ -79,7 +79,7 @@ services:
     container_name: motorq_prisma_studio
     restart: unless-stopped
     ports:
-      - "5555:5555"
+      - "5554:5555"
     volumes:
       - ./backend/src:/app/src
       - ./backend/prisma:/app/prisma
